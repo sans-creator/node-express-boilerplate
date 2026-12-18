@@ -1,5 +1,15 @@
 # RESTful API Node Server Boilerplate
 
+## Night Shift fork
+
+Fork of [hagopj13/node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate); credit to the upstream author. Baseline changes (no dependency or behaviour changes):
+
+- **npm** is the package manager: `package-lock.json` committed, `yarn.lock` removed, pre-commit runs `npx lint-staged`.
+- **Formatting**: `src/middlewares/auth.js` reformatted so `npm run lint` passes.
+- **Sonar CI**: `.github/workflows/sonar.yml` runs coverage against a `mongo:8` service and scans with SonarQube Cloud.
+
+---
+
 [![Build Status](https://travis-ci.org/hagopj13/node-express-boilerplate.svg?branch=master)](https://travis-ci.org/hagopj13/node-express-boilerplate)
 [![Coverage Status](https://coveralls.io/repos/github/hagopj13/node-express-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/hagopj13/node-express-boilerplate?branch=master)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
