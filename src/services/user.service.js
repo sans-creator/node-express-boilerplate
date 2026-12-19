@@ -11,7 +11,8 @@ const createUser = async (userBody) => {
   if (await User.isEmailTaken(userBody.email)) {
     throw new ApiError(httpStatus.BAD_REQUEST, 'Email already taken');
   }
-  return User.create(userBody);
+  const { name, email, password, role } = userBody;
+  return User.create({ name, email, password, role });
 };
 
 /**
