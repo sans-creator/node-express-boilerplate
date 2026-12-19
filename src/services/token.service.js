@@ -52,8 +52,13 @@ const saveToken = async (token, userId, expires, type, blacklisted = false) => {
  * @returns {Promise<Token>}
  */
 const verifyToken = async (token, type) => {
-  const payload = jwt.verify(token, config.jwt.secret);
-  const tokenDoc = await Token.findOne({ token, type, user: payload.sub, blacklisted: false });
+  const payload = jwt.verify(String(token), config.jwt.secret);
+  const tokenDoc = await Token.findOne({
+    token: String(token),
+    type: String(type),
+    user: String(payload.sub),
+    blacklisted: false,
+  });
   if (!tokenDoc) {
     throw new Error('Token not found');
   }
