@@ -30,6 +30,18 @@ app.use(express.json());
 // parse urlencoded request body
 app.use(express.urlencoded({ extended: true }));
 
+// Express 5 leaves req.body undefined when no body was sent; keep it an object
+app.use((req, res, next) => {
+  if (req.body === undefined) req.body = {};
+  next();
+});
+
+// Express 5 makes req.query a getter-only property; make it writable so sanitizers and validation can reassign it
+app.use((req, res, next) => {
+  Object.defineProperty(req, 'query', { value: req.query, writable: true, configurable: true, enumerable: true });
+  next();
+});
+
 // sanitize request data
 app.use(xss());
 app.use(mongoSanitize());
@@ -39,7 +51,7 @@ app.use(compression());
 
 // enable cors
 app.use(cors());
-app.options('*', cors());
+app.options('/{*splat}', cors());
 
 // jwt authentication
 app.use(passport.initialize());
